@@ -50,12 +50,12 @@ jobs:
       - name: Build and Push to Docker Hub
         uses: docker/build-push-action@v5
         with:
-          context: ./api-python
-          file: ./api-python/Dockerfile
+          context: .
+          file: ./Dockerfile
           push: true
           tags: |
             ${{ secrets.DOCKER_API_PYTHON_LOGIN }}/api-python:latest
-            ${{ secrets.DOCKER_API_PYTHON_LOGIN }}/api-python:0.1.${{ github.run_number }}
+            ${{ secrets.DOCKER_API_PYTHON_LOGIN }}/api-python:1.0.${{ github.run_number }}
             ${{ secrets.DOCKER_API_PYTHON_LOGIN }}/api-python:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
